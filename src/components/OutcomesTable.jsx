@@ -49,7 +49,8 @@ function OutcomesTable({
       <table className="outcomes-table">
         <thead>
           <tr>
-            <th>Product Team</th>
+            <th>Product Domain</th>
+            <th>Squad Name</th>
             <th>Portfolio</th>
             <th>Monthly Design Cost</th>
             <th>Outcomes Value</th>
@@ -66,6 +67,7 @@ function OutcomesTable({
             return (
               <tr key={team.id}>
                 <td className="team-name">{team.name}</td>
+                <td className="squad-name">{team.squadName || '—'}</td>
                 <td>
                   <span
                     className="portfolio-badge"
@@ -97,12 +99,12 @@ function OutcomesTable({
         </tbody>
         <tfoot>
           <tr>
-            <td colSpan="5" className="footer-row">
+            <td colSpan="6" className="footer-row">
               {allTracked ? (
-                <span className="footer-complete">All teams tracked ✓</span>
+                <span className="footer-complete">All domains tracked ✓</span>
               ) : (
                 <span className="footer-incomplete">
-                  {trackedCount} of {productTeams.length} teams tracked
+                  {trackedCount} of {productTeams.length} domains tracked
                 </span>
               )}
             </td>

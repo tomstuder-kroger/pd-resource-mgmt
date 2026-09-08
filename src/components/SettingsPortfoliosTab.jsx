@@ -83,7 +83,7 @@ function SettingsPortfoliosTab() {
   const handleDeleteClick = (portfolio) => {
     const teams = getTeamsForPortfolio(portfolio.id);
     if (teams.length > 0) {
-      setError(`Cannot delete ${portfolio.name} - ${teams.length} product teams are assigned.\n\nTo delete this portfolio:\n1. Switch to Product Teams tab\n2. Either delete or reassign these teams: ${teams.map(t => t.name).join(', ')}\n3. Return here to delete the portfolio`);
+      setError(`Cannot delete ${portfolio.name} - ${teams.length} product domains are assigned.\n\nTo delete this portfolio:\n1. Switch to Product Domains tab\n2. Either delete or reassign these domains: ${teams.map(t => t.name).join(', ')}\n3. Return here to delete the portfolio`);
       return;
     }
     setDeleteConfirm(portfolio);

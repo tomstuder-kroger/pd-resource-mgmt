@@ -128,7 +128,7 @@ function DesignerEditModal({ designer, isOpen, onClose }) {
                 alignItems: 'center',
                 marginBottom: '0.75rem'
               }}>
-                <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600 }}>Team Allocations</h3>
+                <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600 }}>Domain Allocations</h3>
                 <KdsButton kind="secondary" variant="minimal" onClick={handleAddAllocation}>
                   + Add Allocation
                 </KdsButton>
@@ -146,7 +146,7 @@ function DesignerEditModal({ designer, isOpen, onClose }) {
                 }}>
                   <div style={{ flex: 2 }}>
                     <MxSingleSelect
-                      label="Product Team"
+                      label="Product Domain"
                       items={['Select One', ...productTeams.map(t => t.name)]}
                       value={productTeams.find(t => t.id === allocation.productTeamId)?.name || 'Select One'}
                       emitOnlyValue
@@ -193,7 +193,7 @@ function DesignerEditModal({ designer, isOpen, onClose }) {
                   background: '#f9fafb',
                   borderRadius: '4px'
                 }}>
-                  No allocations yet. Click "Add Allocation" to assign this designer to teams.
+                  No allocations yet. Click "Add Allocation" to assign this designer to domains.
                 </div>
               )}
 

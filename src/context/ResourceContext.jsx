@@ -97,7 +97,7 @@ export function ResourceProvider({ children }) {
     }));
   }, []);
 
-  // Product Team actions
+  // Product Domain actions
   const addProductTeam = useCallback((team) => {
     const newTeam = {
       id: uuidv4(),

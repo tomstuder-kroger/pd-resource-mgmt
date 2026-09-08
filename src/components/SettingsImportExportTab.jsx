@@ -177,7 +177,7 @@ function SettingsImportExportTab() {
 
       <p style={{ fontSize: '0.75rem', color: '#9ca3af', marginTop: '1.5rem', fontStyle: 'italic' }}>
         Note: Importing from Capacity Planning app will add designers without allocations.
-        You'll need to manually assign them to product teams.
+        You'll need to manually assign them to product domains.
       </p>
     </div>
   );

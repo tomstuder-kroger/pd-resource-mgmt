@@ -7,23 +7,23 @@ const portfolios = [
   { id: uuidv4(), name: 'Supplier' }
 ];
 
-// Product Teams
+// Product Domains
 const productTeams = [
   // Item Portfolio
-  { id: uuidv4(), name: 'Item Pricing Team', portfolioId: portfolios[0].id },
-  { id: uuidv4(), name: 'Item Catalog Team', portfolioId: portfolios[0].id },
-  { id: uuidv4(), name: 'Item Discovery Team', portfolioId: portfolios[0].id },
-  { id: uuidv4(), name: 'Item Recommendations Team', portfolioId: portfolios[0].id },
+  { id: uuidv4(), name: 'Item Pricing Team', portfolioId: portfolios[0].id, squadName: '' },
+  { id: uuidv4(), name: 'Item Catalog Team', portfolioId: portfolios[0].id, squadName: '' },
+  { id: uuidv4(), name: 'Item Discovery Team', portfolioId: portfolios[0].id, squadName: '' },
+  { id: uuidv4(), name: 'Item Recommendations Team', portfolioId: portfolios[0].id, squadName: '' },
 
   // Assortment Portfolio
-  { id: uuidv4(), name: 'Assortment Planning Team', portfolioId: portfolios[1].id },
-  { id: uuidv4(), name: 'Category Management Team', portfolioId: portfolios[1].id },
-  { id: uuidv4(), name: 'Inventory Optimization Team', portfolioId: portfolios[1].id },
+  { id: uuidv4(), name: 'Assortment Planning Team', portfolioId: portfolios[1].id, squadName: '' },
+  { id: uuidv4(), name: 'Category Management Team', portfolioId: portfolios[1].id, squadName: '' },
+  { id: uuidv4(), name: 'Inventory Optimization Team', portfolioId: portfolios[1].id, squadName: '' },
 
   // Supplier Portfolio
-  { id: uuidv4(), name: 'Supplier Onboarding Team', portfolioId: portfolios[2].id },
-  { id: uuidv4(), name: 'Supplier Portal Team', portfolioId: portfolios[2].id },
-  { id: uuidv4(), name: 'Supplier Analytics Team', portfolioId: portfolios[2].id }
+  { id: uuidv4(), name: 'Supplier Onboarding Team', portfolioId: portfolios[2].id, squadName: '' },
+  { id: uuidv4(), name: 'Supplier Portal Team', portfolioId: portfolios[2].id, squadName: '' },
+  { id: uuidv4(), name: 'Supplier Analytics Team', portfolioId: portfolios[2].id, squadName: '' }
 ];
 
 // Designers (11 total: 2 APD, 5 PD, 4 SPD)

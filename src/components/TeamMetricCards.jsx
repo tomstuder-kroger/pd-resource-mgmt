@@ -109,8 +109,8 @@ function TeamMetricCards({
           style={{ fontSize: '0.75rem', color: '#9ca3af', marginTop: '0.25rem' }}
         >
           {incompleteTeamsCount > 0
-            ? `${totalTeamsCount - incompleteTeamsCount} of ${totalTeamsCount} teams tracked`
-            : 'All teams tracked ✓'}
+            ? `${totalTeamsCount - incompleteTeamsCount} of ${totalTeamsCount} domains tracked`
+            : 'All domains tracked ✓'}
         </div>
       </div>
 

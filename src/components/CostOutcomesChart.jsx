@@ -5,7 +5,7 @@ function CostOutcomesChart({ data }) {
     return (
       <div className="chart-container" style={{ padding: '1.5rem', backgroundColor: '#ffffff', borderRadius: '0.5rem' }}>
         <h3 className="chart-title" style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '1rem', color: '#000' }}>
-          Cost vs. Outcomes by Product Team
+          Cost vs. Outcomes by Product Domain
         </h3>
         <div style={{ padding: '2rem', textAlign: 'center', color: '#6b7280' }}>
           No data available
@@ -32,7 +32,7 @@ function CostOutcomesChart({ data }) {
   return (
     <div className="chart-container" style={{ padding: '1.5rem', backgroundColor: '#ffffff', borderRadius: '0.5rem' }}>
       <h3 className="chart-title" style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '1rem', color: '#000' }}>
-        Cost vs. Outcomes by Product Team
+        Cost vs. Outcomes by Product Domain
       </h3>
 
       <div style={{ marginTop: '1.5rem' }}>

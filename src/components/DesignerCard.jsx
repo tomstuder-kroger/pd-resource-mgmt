@@ -76,6 +76,8 @@ function DesignerCard({ designer, onClick }) {
       {designer.allocations.length > 0 && (
         <div style={{ marginBottom: '1rem' }}>
           <div style={{
+            display: 'flex',
+            justifyContent: 'space-between',
             fontSize: '0.75rem',
             fontWeight: 600,
             color: '#6b7280',
@@ -83,7 +85,8 @@ function DesignerCard({ designer, onClick }) {
             letterSpacing: '0.05em',
             marginBottom: '0.5rem'
           }}>
-            Allocations
+            <span>Allocations</span>
+            <span>Domain</span>
           </div>
           {designer.allocations.map(allocation => {
             const team = productTeams.find(t => t.id === allocation.productTeamId);
@@ -91,11 +94,16 @@ function DesignerCard({ designer, onClick }) {
               <div key={allocation.productTeamId} style={{
                 display: 'flex',
                 justifyContent: 'space-between',
+                alignItems: 'baseline',
+                gap: '0.75rem',
                 fontSize: '0.875rem',
                 marginBottom: '0.25rem',
                 color: '#374151'
               }}>
-                <span>{team?.name || 'Unknown Team'}</span>
+                <span>{team?.name || 'Unknown Domain'}</span>
+                <span style={{ color: '#6b7280', textAlign: 'right', flex: 1 }}>
+                  {team?.squadName || ''}
+                </span>
                 <span style={{ fontWeight: 600 }}>{allocation.percentage}%</span>
               </div>
             );

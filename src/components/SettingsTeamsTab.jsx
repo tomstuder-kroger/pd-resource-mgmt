@@ -15,9 +15,11 @@ function SettingsTeamsTab() {
   const [editingId, setEditingId] = useState(null);
   const [editingName, setEditingName] = useState('');
   const [editingPortfolioId, setEditingPortfolioId] = useState('');
+  const [editingSquadName, setEditingSquadName] = useState('');
   const [isAdding, setIsAdding] = useState(false);
   const [newName, setNewName] = useState('');
   const [newPortfolioId, setNewPortfolioId] = useState('');
+  const [newSquadName, setNewSquadName] = useState('');
   const [error, setError] = useState('');
   const [deleteConfirm, setDeleteConfirm] = useState(null);
 
@@ -34,16 +36,16 @@ function SettingsTeamsTab() {
 
   const validateTeam = (name, excludeId = null) => {
     if (!name.trim()) {
-      return 'Team name is required';
+      return 'Domain name is required';
     }
     if (name.length > 50) {
-      return 'Team name must be 50 characters or less';
+      return 'Domain name must be 50 characters or less';
     }
     const duplicate = productTeams.find(t =>
       t.id !== excludeId && t.name.toLowerCase() === name.trim().toLowerCase()
     );
     if (duplicate) {
-      return 'A team with this name already exists';
+      return 'A domain with this name already exists';
     }
     return '';
   };
@@ -62,6 +64,7 @@ function SettingsTeamsTab() {
     setIsAdding(true);
     setNewName('');
     setNewPortfolioId(portfolios[0]?.id || '');
+    setNewSquadName('');
     setError('');
   };
 
@@ -69,6 +72,7 @@ function SettingsTeamsTab() {
     setIsAdding(false);
     setNewName('');
     setNewPortfolioId('');
+    setNewSquadName('');
     setError('');
   };
 
@@ -82,10 +86,11 @@ function SettingsTeamsTab() {
       setError('Portfolio is required');
       return;
     }
-    addProductTeam({ name: newName.trim(), portfolioId: newPortfolioId });
+    addProductTeam({ name: newName.trim(), portfolioId: newPortfolioId, squadName: newSquadName.trim() });
     setIsAdding(false);
     setNewName('');
     setNewPortfolioId('');
+    setNewSquadName('');
     setError('');
   };
 
@@ -93,6 +98,7 @@ function SettingsTeamsTab() {
     setEditingId(team.id);
     setEditingName(team.name);
     setEditingPortfolioId(team.portfolioId);
+    setEditingSquadName(team.squadName || '');
     setError('');
   };
 
@@ -100,6 +106,7 @@ function SettingsTeamsTab() {
     setEditingId(null);
     setEditingName('');
     setEditingPortfolioId('');
+    setEditingSquadName('');
     setError('');
   };
 
@@ -115,18 +122,20 @@ function SettingsTeamsTab() {
     }
     updateProductTeam(editingId, {
       name: editingName.trim(),
-      portfolioId: editingPortfolioId
+      portfolioId: editingPortfolioId,
+      squadName: editingSquadName.trim()
     });
     setEditingId(null);
     setEditingName('');
     setEditingPortfolioId('');
+    setEditingSquadName('');
     setError('');
   };
 
   const handleDeleteClick = (team) => {
     const assignedDesigners = getDesignersForTeam(team.id);
     if (assignedDesigners.length > 0) {
-      setError(`Cannot delete ${team.name} - ${assignedDesigners.length} designers are currently allocated.\n\nTo delete this team:\n1. Go to Individual Designers page\n2. Find designers allocated to ${team.name}: ${assignedDesigners.map(d => d.name).join(', ')}\n3. Edit each designer and remove their allocation to this team\n4. Return here to delete the team`);
+      setError(`Cannot delete ${team.name} - ${assignedDesigners.length} designers are currently allocated.\n\nTo delete this domain:\n1. Go to Individual Designers page\n2. Find designers allocated to ${team.name}: ${assignedDesigners.map(d => d.name).join(', ')}\n3. Edit each designer and remove their allocation to this domain\n4. Return here to delete the domain`);
       return;
     }
     setDeleteConfirm(team);
@@ -155,7 +164,7 @@ function SettingsTeamsTab() {
 
       <div style={{ marginBottom: '1rem' }}>
         <KdsButton kind="primary" onClick={handleStartAdd} disabled={isAdding || editingId !== null}>
-          + Add Product Team
+          + Add Product Domain
         </KdsButton>
       </div>
 
@@ -167,7 +176,7 @@ function SettingsTeamsTab() {
           background: '#f9fafb',
           borderRadius: '4px'
         }}>
-          No product teams yet. Click "+ Add Product Team" to create one.
+          No product domains yet. Click "+ Add Product Domain" to create one.
         </div>
       ) : (
         <table style={{
@@ -189,7 +198,19 @@ function SettingsTeamsTab() {
                 letterSpacing: '0.05em',
                 borderBottom: '2px solid #e5e7eb'
               }}>
-                Team Name
+                Domain Name
+              </th>
+              <th style={{
+                padding: '1rem',
+                textAlign: 'left',
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                color: '#6b7280',
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+                borderBottom: '2px solid #e5e7eb'
+              }}>
+                Squad Name
               </th>
               <th style={{
                 padding: '1rem',
@@ -239,7 +260,15 @@ function SettingsTeamsTab() {
                   <MxInputTextBox
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
-                    placeholder="Enter team name"
+                    placeholder="Enter domain name"
+                    mask="none"
+                  />
+                </td>
+                <td style={{ padding: '1rem' }}>
+                  <MxInputTextBox
+                    value={newSquadName}
+                    onChange={(e) => setNewSquadName(e.target.value)}
+                    placeholder="Enter squad name (optional)"
                     mask="none"
                   />
                 </td>
@@ -288,6 +317,18 @@ function SettingsTeamsTab() {
                       />
                     ) : (
                       <span style={{ fontWeight: 600 }}>{team.name}</span>
+                    )}
+                  </td>
+                  <td style={{ padding: '1rem' }}>
+                    {isEditing ? (
+                      <MxInputTextBox
+                        value={editingSquadName}
+                        onChange={(e) => setEditingSquadName(e.target.value)}
+                        placeholder="Enter squad name (optional)"
+                        mask="none"
+                      />
+                    ) : (
+                      <span style={{ color: '#6b7280' }}>{team.squadName || '—'}</span>
                     )}
                   </td>
                   <td style={{ padding: '1rem' }}>

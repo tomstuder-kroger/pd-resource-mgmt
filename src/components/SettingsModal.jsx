@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { MxModal, MxModalBody, KdsTabs } from 'react-mx-web-components';
-import { useResource } from '../context/ResourceContext';
 import SettingsCapacityTab from './SettingsCapacityTab';
 import SettingsRatesTab from './SettingsRatesTab';
 import SettingsTeamsTab from './SettingsTeamsTab';
@@ -8,16 +7,6 @@ import SettingsPortfoliosTab from './SettingsPortfoliosTab';
 import SettingsImportExportTab from './SettingsImportExportTab';
 
 function SettingsModal({ isOpen, onClose }) {
-  const [activeTab, setActiveTab] = useState('capacity');
-
-  const tabs = [
-    { id: 'capacity', label: 'Capacity' },
-    { id: 'rates', label: 'Rates' },
-    { id: 'teams', label: 'Product Teams' },
-    { id: 'portfolios', label: 'Portfolios' },
-    { id: 'import-export', label: 'Import/Export' }
-  ];
-
   return (
     <MxModal
       isOpened={isOpen}
@@ -29,19 +18,32 @@ function SettingsModal({ isOpen, onClose }) {
       size="xl"
     >
       <MxModalBody>
-        <KdsTabs
-          tabs={tabs}
-          activeTab={activeTab}
-          onTabChange={(e) => setActiveTab(e.detail)}
-        />
+        <KdsTabs isDraggable={false}>
+          <div slot="tab">Capacity</div>
+          <div slot="content" style={{ marginTop: '1.5rem' }}>
+            <SettingsCapacityTab />
+          </div>
 
-        <div style={{ marginTop: '1.5rem' }}>
-          {activeTab === 'capacity' && <SettingsCapacityTab />}
-          {activeTab === 'rates' && <SettingsRatesTab />}
-          {activeTab === 'teams' && <SettingsTeamsTab />}
-          {activeTab === 'portfolios' && <SettingsPortfoliosTab />}
-          {activeTab === 'import-export' && <SettingsImportExportTab />}
-        </div>
+          <div slot="tab">Rates</div>
+          <div slot="content" style={{ marginTop: '1.5rem' }}>
+            <SettingsRatesTab />
+          </div>
+
+          <div slot="tab">Product Domains</div>
+          <div slot="content" style={{ marginTop: '1.5rem' }}>
+            <SettingsTeamsTab />
+          </div>
+
+          <div slot="tab">Portfolios</div>
+          <div slot="content" style={{ marginTop: '1.5rem' }}>
+            <SettingsPortfoliosTab />
+          </div>
+
+          <div slot="tab">Import/Export</div>
+          <div slot="content" style={{ marginTop: '1.5rem' }}>
+            <SettingsImportExportTab />
+          </div>
+        </KdsTabs>
       </MxModalBody>
     </MxModal>
   );
