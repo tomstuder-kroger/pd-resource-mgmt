@@ -78,6 +78,7 @@ function DesignerCard({ designer, onClick }) {
           <div style={{
             display: 'flex',
             justifyContent: 'space-between',
+            gap: '0.75rem',
             fontSize: '0.75rem',
             fontWeight: 600,
             color: '#6b7280',
@@ -85,8 +86,9 @@ function DesignerCard({ designer, onClick }) {
             letterSpacing: '0.05em',
             marginBottom: '0.5rem'
           }}>
-            <span>Allocations</span>
             <span>Domain</span>
+            <span style={{ textAlign: 'right', flex: 1 }}>Team</span>
+            <span>Allocation</span>
           </div>
           {designer.allocations.map(allocation => {
             const team = productTeams.find(t => t.id === allocation.productTeamId);
