@@ -74,40 +74,53 @@ function DesignerCard({ designer, onClick }) {
       </div>
 
       {designer.allocations.length > 0 && (
-        <div style={{ marginBottom: '1rem' }}>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr auto',
-            gap: '0.75rem',
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(3rem, auto)',
+          columnGap: '0.75rem',
+          rowGap: '0.25rem',
+          marginBottom: '1rem'
+        }}>
+          <span style={{
             fontSize: '0.75rem',
             fontWeight: 600,
             color: '#6b7280',
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
-            marginBottom: '0.5rem'
-          }}>
-            <span>Domain</span>
-            <span>Team</span>
-            <span style={{ textAlign: 'right' }}>Allocation</span>
-          </div>
+            marginBottom: '0.25rem'
+          }}>Domain</span>
+          <span style={{
+            fontSize: '0.75rem',
+            fontWeight: 600,
+            color: '#6b7280',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+            marginBottom: '0.25rem'
+          }}>Team</span>
+          <span style={{
+            fontSize: '0.75rem',
+            fontWeight: 600,
+            color: '#6b7280',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+            marginBottom: '0.25rem',
+            textAlign: 'right'
+          }}>Allocation</span>
+
           {designer.allocations.map(allocation => {
             const team = productTeams.find(t => t.id === allocation.productTeamId);
             return (
-              <div key={allocation.productTeamId} style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr auto',
-                alignItems: 'baseline',
-                gap: '0.75rem',
-                fontSize: '0.875rem',
-                marginBottom: '0.25rem',
-                color: '#374151'
-              }}>
-                <span>{team?.name || 'Unknown Domain'}</span>
-                <span style={{ color: '#6b7280' }}>
+              <React.Fragment key={allocation.productTeamId}>
+                <span style={{ fontSize: '0.875rem', color: '#374151' }}>
+                  {team?.name || 'Unknown Domain'}
+                </span>
+                <span style={{ fontSize: '0.875rem', color: '#6b7280' }}>
                   {team?.squadName || ''}
                 </span>
-                <span style={{ fontWeight: 600, textAlign: 'right' }}>{allocation.percentage}%</span>
-              </div>
+                <span style={{ fontSize: '0.875rem', fontWeight: 600, color: '#374151', textAlign: 'right' }}>
+                  {allocation.percentage}%
+                </span>
+              </React.Fragment>
             );
           })}
         </div>
