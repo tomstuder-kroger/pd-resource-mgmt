@@ -76,8 +76,8 @@ function DesignerCard({ designer, onClick }) {
       {designer.allocations.length > 0 && (
         <div style={{ marginBottom: '1rem' }}>
           <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr auto',
             gap: '0.75rem',
             fontSize: '0.75rem',
             fontWeight: 600,
@@ -87,15 +87,15 @@ function DesignerCard({ designer, onClick }) {
             marginBottom: '0.5rem'
           }}>
             <span>Domain</span>
-            <span style={{ textAlign: 'right', flex: 1 }}>Team</span>
-            <span>Allocation</span>
+            <span>Team</span>
+            <span style={{ textAlign: 'right' }}>Allocation</span>
           </div>
           {designer.allocations.map(allocation => {
             const team = productTeams.find(t => t.id === allocation.productTeamId);
             return (
               <div key={allocation.productTeamId} style={{
-                display: 'flex',
-                justifyContent: 'space-between',
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr auto',
                 alignItems: 'baseline',
                 gap: '0.75rem',
                 fontSize: '0.875rem',
@@ -103,10 +103,10 @@ function DesignerCard({ designer, onClick }) {
                 color: '#374151'
               }}>
                 <span>{team?.name || 'Unknown Domain'}</span>
-                <span style={{ color: '#6b7280', textAlign: 'right', flex: 1 }}>
+                <span style={{ color: '#6b7280' }}>
                   {team?.squadName || ''}
                 </span>
-                <span style={{ fontWeight: 600 }}>{allocation.percentage}%</span>
+                <span style={{ fontWeight: 600, textAlign: 'right' }}>{allocation.percentage}%</span>
               </div>
             );
           })}
