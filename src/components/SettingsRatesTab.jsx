@@ -17,7 +17,7 @@ function SettingsRatesTab() {
   };
 
   const handleRateChange = (level, rateType, value) => {
-    const numValue = parseFloat(value) || 0;
+    const numValue = parseFloat(value.replace(/[^0-9.]/g, '')) || 0;
     updateCapacitySettings({
       ratesByLevel: {
         ...capacitySettings.ratesByLevel,
@@ -99,18 +99,20 @@ function SettingsRatesTab() {
                 <td style={{ padding: '1rem' }}>
                   <div style={{ maxWidth: '150px' }}>
                     <MxInputTextBox
-                      value={rates.actual.toString()}
+                      value={`$${rates.actual}`}
                       onChange={(e) => handleRateChange(level, 'actual', e.target.value)}
-                      mask="currency"
+                      type="text"
+                      mask="none"
                     />
                   </div>
                 </td>
                 <td style={{ padding: '1rem' }}>
                   <div style={{ maxWidth: '150px' }}>
                     <MxInputTextBox
-                      value={rates.blended.toString()}
+                      value={`$${rates.blended}`}
                       onChange={(e) => handleRateChange(level, 'blended', e.target.value)}
-                      mask="currency"
+                      type="text"
+                      mask="none"
                     />
                   </div>
                 </td>
